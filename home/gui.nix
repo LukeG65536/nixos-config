@@ -64,6 +64,7 @@
     gparted
     kdePackages.partitionmanager
     kdePackages.filelight
+    ungoogled-chromium
   ];
 
   
