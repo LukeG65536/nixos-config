@@ -48,6 +48,7 @@
     cloudflare-speed-cli
     pipes
     cbonsai
+    bind
   ];
 
 
