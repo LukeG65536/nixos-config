@@ -49,6 +49,7 @@
     pipes
     cbonsai
     bind
+    nmap
   ];
 
 
