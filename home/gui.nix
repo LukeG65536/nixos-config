@@ -1,5 +1,23 @@
 { config, lib, pkgs, inputs, ... }:
 
+let
+  darktableNightly = inputs.darktable-nightly.packages.${pkgs.system}.default;
+  darktableNightlyLauncher = pkgs.symlinkJoin {
+    name = "darktable-nightly-launcher";
+    paths = [
+      (pkgs.writeShellScriptBin "darktable-nightly" ''
+        exec ${darktableNightly}/bin/darktable --configdir "$HOME/.config/darktable-nightly" "$@"
+      '')
+      (pkgs.makeDesktopItem {
+        name = "darktable-nightly";
+        desktopName = "Darktable Nightly";
+        exec = "darktable-nightly %U";
+        icon = "darktable";
+        categories = [ "Graphics" "Photography" ];
+      })
+    ];
+  };
+in
 {
   imports = [
     inputs.dankMaterialShell.homeModules.dank-material-shell
@@ -48,6 +66,7 @@
     #   cmakeFlags = (oldAttrs.cmakeFlags or []) ++ [ "-DUSE_AI=OFF" ];
     # }))
     darktable
+    darktableNightlyLauncher
     vesktop
     feh
     mpv
