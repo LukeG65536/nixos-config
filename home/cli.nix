@@ -10,6 +10,7 @@
 
   
   home.packages = with pkgs; [
+    opencode
     vim
     fastfetch
     pywal

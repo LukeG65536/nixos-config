@@ -20,7 +20,6 @@
     clinfo
     rocmPackages.rocminfo
     inputs.llama-cpp.packages.${pkgs.system}.vulkan
-    opencode
   ];
   
   services.tailscale.enable = true;
