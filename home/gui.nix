@@ -81,6 +81,7 @@ in
     vscode
     slack
     gparted
+    nvtop
     kdePackages.partitionmanager
     kdePackages.filelight
     ungoogled-chromium
