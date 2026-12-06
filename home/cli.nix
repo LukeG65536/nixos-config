@@ -64,6 +64,10 @@
     settings.credential.helper = "!gh auth git-credential";
   };
 
+  home.file.".config/opencode".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/dotfiles/opencode";
+
   programs.codex = {
     enable = true;
     package = pkgs.codex.overrideAttrs (oldAttrs: {
