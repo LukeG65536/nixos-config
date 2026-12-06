@@ -14,6 +14,12 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  boot.extraModprobeConfig = ''
+    # 24 GiB in 4 KiB pages (24 * 262144 = 6291456)
+    options ttm pages_limit=6291456
+    options ttm page_pool_size=6291456
+  '';
+
   environment.systemPackages = with pkgs; [
     lolcat
     openrgb
