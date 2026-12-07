@@ -1,0 +1,36 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llama.cpp/qwen4-q4",
+  "providers": {
+    "llama.cpp": {
+      "name": "llama.cpp (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://pc.tailfcc038.ts.net"
+      },
+      "models": {
+        "qwen4-q4": {
+          "name": "Qwen4 35B-A3B (UD-IQ4_XS)",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "qwen4-q3": {
+          "name": "Qwen4 35B-A3B (UD-Q3_K_XL)",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "qwen4-q2": {
+          "name": "Qwen4 35B-A3B (UD-IQ2_XS)",
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        }
+      }
+    }
+  }
+}
