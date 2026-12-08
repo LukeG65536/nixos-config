@@ -122,6 +122,7 @@
       bash-language-server
       shellcheck
       clang-tools
+      glsl_analyzer # GLSL LSP (completion, hover, diagnostics)
       # cudaPackages.cudatoolkit
       # cudaPackages.cuda_cudart
       # cudaPackages.cuda_nvcc
