@@ -793,5 +793,7 @@
   "matugenScheme": "scheme-content",
   "matugenSpec": "2021",
   "matugenSeedColor": "",
-  "motionDuration": 0
+  "motionDuration": 0,
+  "batteryPopoutStyle": "card",
+  "batteryPopoutPowerStyle": "segments"
 }
