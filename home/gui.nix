@@ -1,7 +1,39 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
-  darktableNightly = inputs.darktable-nightly.packages.${pkgs.system}.default;
+  # ONNX Runtime with ROCm/MIGraphX support, narrowed to the RX 7800 XT
+  # (gfx1101). The auto-downloaded/bundled ORT is CPU-only; a GPU execution
+  # provider requires an ORT built against ROCm. The gfx1101 scope restricts
+  # every ROCm library (clr, migraphx, rocblas, hipblas, ...) to this target,
+  # avoiding multi-architecture builds.
+  ortRocm = pkgs.onnxruntime.override {
+    rocmSupport = true;
+    rocmPackages = pkgs.rocmPackages.gfx1101;
+  };
+  darktableNightly = (
+    inputs.darktable-nightly.packages.${pkgs.system}.default
+  ).overrideAttrs (
+    old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ ortRocm ];
+      cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+        "-DUSE_AI=ON"
+        "-DONNXRUNTIME_OFFLINE=ON"
+      ];
+      postPatch =
+        (old.postPatch or "")
+        + ''
+          # Stage nixpkgs' ORT into the source tree so darktable's
+          # FindONNXRuntime.cmake picks it up: it checks
+          # src/external/onnxruntime/{include,lib} first, and a system-wide
+          # search would flag it as a "system package", which skips
+          # bundling libonnxruntime.so into $out/lib/darktable/ (darktable
+          # lazy-loads it by bare filename from there at runtime).
+          mkdir -p src/external/onnxruntime/include src/external/onnxruntime/lib
+          ln -sf ${ortRocm}/include/*.h src/external/onnxruntime/include/
+          ln -sf ${ortRocm}/lib/libonnxruntime.so* src/external/onnxruntime/lib/
+        '';
+    }
+  );
   darktableNightlyLauncher = pkgs.symlinkJoin {
     name = "darktable-nightly-launcher";
     paths = [

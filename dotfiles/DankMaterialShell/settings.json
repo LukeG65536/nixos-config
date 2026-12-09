@@ -689,7 +689,7 @@
   "frameRounding": 0,
   "frameBarSize": 36,
   "frameBarInsetPadding": 2,
-  "configVersion": 50,
+  "configVersion": 51,
   "blurBorderEnabled": true,
   "dockConfigs": [
     {

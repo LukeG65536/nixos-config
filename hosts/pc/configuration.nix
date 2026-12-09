@@ -20,6 +20,11 @@
     options ttm page_pool_size=6291456
   '';
 
+  # 30 GiB of RAM and no swap made big ROCm builds (rocblas, rccl, ...) plus
+  # llama-server running concurrently exhaust memory and OOM-kill the nix
+  # client. Compressed swap absorbs the spikes; asus/framework already have it.
+  zramSwap.enable = true;
+
   environment.systemPackages = with pkgs; [
     lolcat
     openrgb
