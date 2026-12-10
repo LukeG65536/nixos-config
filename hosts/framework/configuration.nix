@@ -90,6 +90,9 @@
   services.cloudflare-warp.enable = true;
   
   services.tailscale.enable = true;
+  # Tailscale SSH: identity-based auth over the tailnet, no key management.
+  # Requires enabling Tailscale SSH in the admin console (Access Controls).
+  services.tailscale.extraSetFlags = [ "--ssh" ];
   users.users.duffy.extraGroups = [ "docker" ];
 
   hardware.graphics = {
