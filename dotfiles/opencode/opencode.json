@@ -20,7 +20,7 @@
         "qwen4-q4": {
           "name": "Qwen4 35B-A3B (UD-IQ4_XS)",
           "limit": {
-            "context": 32768,
+            "context": 50000,
             "output": 8192
           }
         },
