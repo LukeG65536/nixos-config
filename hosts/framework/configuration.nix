@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
 
@@ -13,6 +13,12 @@
 
   imports = [
     ./hardware-configuration.nix
+    # Darktable nightly with AI on stock CPU ONNX Runtime. No ROCm here:
+    # building ROCm on the laptop makes updates painfully slow.
+    (import ../darktable.nix {
+      inherit inputs;
+      ort = pkgs.onnxruntime;
+    })
   ];
 
   networking.hostName = "framework";

@@ -4,6 +4,16 @@
 
   imports = [
     ./hardware-configuration.nix
+    # Darktable nightly with AI, GPU-accelerated via ROCm. The auto-bundled
+    # ORT is CPU-only, so pass one built against ROCm, narrowed to the
+    # RX 7800 XT (gfx1101) to avoid multi-arch ROCm builds.
+    (import ../darktable.nix {
+      inherit inputs;
+      ort = pkgs.onnxruntime.override {
+        rocmSupport = true;
+        rocmPackages = pkgs.rocmPackages.gfx1101;
+      };
+    })
   ];
 
 
