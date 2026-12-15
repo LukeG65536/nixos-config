@@ -71,11 +71,11 @@
     "dank-qml-common": {
       "flake": false,
       "locked": {
-        "lastModified": 1797183527,
-        "narHash": "sha256-3DHQJxwk22uYwV7ciWxAsCzZ50J+QW4rNefx+W5sMSI=",
+        "lastModified": 1797276319,
+        "narHash": "sha256-VW8JWM6wWbZ4I/iHgtpDa0hAf3nmmhXJ2OcSRvLyXZg=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "416b0054e35e1ac8c5d3b0727c9623ef1f6126cc",
+        "rev": "c38fe5665b41b06fda204377a703de7170f3674d",
         "type": "github"
       },
       "original": {
@@ -94,11 +94,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797187148,
-        "narHash": "sha256-WGX3ma5cqgGCz9SsnvkAekNAQyOTGR6Sq0y5wIKyFKQ=",
+        "lastModified": 1797308703,
+        "narHash": "sha256-zClmRwZ91lEcc4ZWi9Hry8R+9Ax5sVKSG8jaMVnBonw=",
         "owner": "AvengeMedia",
         "repo": "DankMaterialShell",
-        "rev": "7c1023d12d227bc213dc12272a95a7dd8979cb24",
+        "rev": "6a66dd9dda82270aa9971105ea3c9ecfc26e15b6",
         "type": "github"
       },
       "original": {
@@ -114,11 +114,11 @@
       },
       "locked": {
         "dir": "packaging/nix",
-        "lastModified": 1797231502,
-        "narHash": "sha256-STMAFkNSbwso8ZoAnz76+ZoUVDk56m3oiXMx2gZh9xU=",
+        "lastModified": 1797316867,
+        "narHash": "sha256-UmCRbF2AUxJhG59I+Otupwvz9FlxMFTYRrg6a3NFW9k=",
         "ref": "master",
-        "rev": "f1e82f9f138e64e9b1d2f596c0e36fad99284d46",
-        "revCount": 49017,
+        "rev": "4a845aeaa02773fa82b837038907f84ea1d2d4d7",
+        "revCount": 49037,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/darktable-org/darktable"
@@ -139,11 +139,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797063897,
-        "narHash": "sha256-AaulV8zK1kSYvCPBnbLzofoMsOVVupyWfDx7YdkWoFU=",
+        "lastModified": 1797291328,
+        "narHash": "sha256-6qKSmjrEghSVaVtyigmNg5J5wjHK5Z4wn2trB0GsEWk=",
         "owner": "duxlabs-dev",
         "repo": "dux-qt-base",
-        "rev": "bd5007cdabcd33ad21a600f914a3fd0502383839",
+        "rev": "ea3d793b04b9358f035bc4b18ad52041f5eacfef",
         "type": "github"
       },
       "original": {
@@ -463,11 +463,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797231400,
-        "narHash": "sha256-jDxWG9vBpAeAJpRlYi00/nmZEOxzyQagJJHe7koZcyo=",
+        "lastModified": 1797317039,
+        "narHash": "sha256-fhXQ0roTzOz2Rol9rVaZUroiMqLgf8dpcF15CQT+qDw=",
         "owner": "ggml-org",
         "repo": "llama.cpp",
-        "rev": "6f5774124ce763d9d8bd6dc31a5e6dc5fb17df60",
+        "rev": "1f073164f92910765f9d4bbb1813af7b911f0d12",
         "type": "github"
       },
       "original": {
@@ -500,11 +500,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797166764,
-        "narHash": "sha256-0aHsI/PYo6FYbxOTLnQo1D4IP6VexYAMXT8Jwk2AK3s=",
+        "lastModified": 1797255471,
+        "narHash": "sha256-+OXmBRjCo5Bmq+RCk/OrN/fQM4EVo+bMg29X3Nk8lJ0=",
         "owner": "Infinidoge",
         "repo": "nix-minecraft",
-        "rev": "240e0ff4dbdd8f4ad07b24b1e48e6779fafb1aea",
+        "rev": "ae592bd5774d36cfa7133a88498915a5a597f129",
         "type": "github"
       },
       "original": {
@@ -581,11 +581,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1796961681,
-        "narHash": "sha256-qKfKNbrQdLlr6oLhAnLBy0DauTxLahtUDAolnDLX+2s=",
+        "lastModified": 1797130576,
+        "narHash": "sha256-VF1GXjoHL7E8uEAtH7E1kifVnG+5x0iG4a144mY6tYk=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d80303f81960ce9fb2a936d5346dc2d84b847b6f",
+        "rev": "5a607ee6fd01420237a0a0158d684219b2244c5f",
         "type": "github"
       },
       "original": {
@@ -1229,11 +1229,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797212259,
-        "narHash": "sha256-owhEoFWrLI15Dt1xsWtZ+iDBd4CzAY5841ZTpQO76M8=",
+        "lastModified": 1797297913,
+        "narHash": "sha256-ZGPSamuinjc4Yjn+0Ai1LQ4h8jsZdImJJ9UvVilYiLo=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "ccce4d72ded1ed2fd1d471dc1f80eab6a89ee059",
+        "rev": "e249e8772f90aaa8b0d7ee44e34ac06ff7c16c95",
         "type": "github"
       },
       "original": {

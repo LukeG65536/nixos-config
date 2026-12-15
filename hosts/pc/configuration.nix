@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, lib, ... }:
 
 {
 
@@ -18,6 +18,33 @@
 
 
   networking.hostName = "pc";
+
+  # --- Winter break: keep the desktop online, headless -------------------
+  # Boot straight to a TTY instead of greetd/niri. greetd.nix hard-sets
+  # defaultUnit = "graphical.target", so this needs mkForce to win.
+  # For a one-off GUI boot, press `e` at the systemd-boot menu and append
+  #   systemd.unit=graphical.target
+  # to the kernel line (works the same behind chainloaded rEFInd).
+  systemd.defaultUnit = lib.mkForce "multi-user.target";
+
+  # Declaratively mask everything that can suspend/hibernate (desktop, so
+  # nothing should ever trigger sleep while unattended). /dev/null symlinks
+  # survive rebuilds, unlike a manual `systemctl mask`.
+  environment.etc = lib.genAttrs [
+    "sleep.target"
+    "suspend.target"
+    "hibernate.target"
+    "hybrid-sleep.target"
+    "suspend-then-hibernate.target"
+  ] (target: { source = "/dev/null"; }) // {
+    # Disable Wi-Fi power save so the "Mines" connection stays reachable.
+    # 2 = disable (applied at next boot / NetworkManager restart).
+    "NetworkManager/conf.d/99-wifi-powersave-off.conf".text = ''
+      [connection]
+      wifi.powersave = 2
+    '';
+  };
+  # ------------------------------------------------------------------------
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
