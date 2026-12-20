@@ -30,6 +30,7 @@ in
   ];
 
   networking.hostName = "framework";
+  networking.nameservers = [ "1.1.1.1" "100.100.100.100" ];
   
   environment.systemPackages = with pkgs; [
     fswebcam
