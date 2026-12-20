@@ -1,5 +1,13 @@
 { config, lib, pkgs, inputs, ... }:
 
+let
+  # Frozen nixpkgs (see flake.nix and hosts/pc/configuration.nix): keeps ORT,
+  # and thus the darktable-nightly build, stable across `nix flake update`.
+  frozenPkgs = import inputs.nixpkgs-frozen {
+    inherit (pkgs) system;
+    config.allowUnfree = true;
+  };
+in
 {
 
   # nixpkgs.overlays = [
@@ -17,7 +25,7 @@
     # building ROCm on the laptop makes updates painfully slow.
     (import ../darktable.nix {
       inherit inputs;
-      ort = pkgs.onnxruntime;
+      ort = frozenPkgs.onnxruntime;
     })
   ];
 
@@ -30,6 +38,8 @@
     lolcat
     kdePackages.filelight
     powertop
+    gpclient
+    openconnect
   ];
 
   services.framework-control.enable = true;

@@ -1,5 +1,16 @@
 { config, pkgs, inputs, ... }:
 
+let
+  # Build ORT (and the ROCm stack it links against) from the frozen nixpkgs
+  # pinned in flake.nix instead of the moving `pkgs`: otherwise every
+  # `nix flake update` changes ORT's dependencies and forces the ~20 min
+  # darktable-nightly rebuild. The pin is the rev that was working at the
+  # time; bump it deliberately when you want a newer ORT/ROCm.
+  frozenPkgs = import inputs.nixpkgs-frozen {
+    inherit (pkgs) system;
+    config.allowUnfree = true;
+  };
+in
 {
 
   imports = [
@@ -9,9 +20,9 @@
     # RX 7800 XT (gfx1101) to avoid multi-arch ROCm builds.
     (import ../darktable.nix {
       inherit inputs;
-      ort = pkgs.onnxruntime.override {
+      ort = frozenPkgs.onnxruntime.override {
         rocmSupport = true;
-        rocmPackages = pkgs.rocmPackages.gfx1101;
+        rocmPackages = frozenPkgs.rocmPackages.gfx1101;
       };
     })
   ];

@@ -4,7 +4,14 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
-    darktable-nightly.url = "git+https://github.com/darktable-org/darktable?dir=packaging/nix&ref=master&submodules=1";
+    # Frozen nixpkgs, pinned to a full commit so `nix flake update` never moves
+    # it. Only used to build darktable-nightly and its ONNX Runtime, so the
+    # ~20 min darktable build isn't redone on every nixpkgs bump.
+    nixpkgs-frozen.url = "github:NixOS/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884";
+    darktable-nightly = {
+      url = "git+https://github.com/darktable-org/darktable?dir=packaging/nix&ref=master&submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs-frozen";
+    };
     llama-cpp.url = "github:ggml-org/llama.cpp";
     home-manager = {
       url = "github:nix-community/home-manager";
